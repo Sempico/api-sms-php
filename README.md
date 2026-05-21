@@ -26,7 +26,8 @@ $result = Sms::send([
   'lifetime'  => 86400,                              // How many seconds will this SMS live
   'beginDate' => '2022-10-01',                       // Date when SMS should be send
   'beginTime' => '15:15:15',                         // Time when SMS should be send in selected beginDate
-  'delivery'  => 'TRUE'                              // Allow / disallow get DLR back
+  'delivery'  => 'TRUE',                              // Allow / disallow get DLR back
+  'callback_url' => 'https://yourdomain.com/get-dlr'  // URL for sending DLR reports once it will received by the server
 ]); 
 
 // Refactore SMS credentials
