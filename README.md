@@ -1,4 +1,13 @@
-# Sempico SMS API — PHP SDK
+<p align="center">
+  <a href="https://sempico.solutions">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="art/logo-on-dark.png">
+      <img src="art/logo-on-light.png" alt="Sempico Solutions" width="160" height="45">
+    </picture>
+  </a>
+</p>
+
+# Sempico Solutions SMS API — PHP SDK
 
 [![Latest Version](https://img.shields.io/packagist/v/sempico/api-sms-php.svg?style=flat-square)](https://packagist.org/packages/sempico/api-sms-php)
 [![PHP Version](https://img.shields.io/packagist/dependency-v/sempico/api-sms-php/php.svg?style=flat-square)](https://packagist.org/packages/sempico/api-sms-php)

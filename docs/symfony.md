@@ -1,3 +1,12 @@
+<p align="center">
+  <a href="https://sempico.solutions">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="../art/logo-on-dark.png">
+      <img src="../art/logo-on-light.png" alt="Sempico Solutions" width="160" height="45">
+    </picture>
+  </a>
+</p>
+
 # Symfony
 
 Supported: Symfony 6.4 and newer. No bundle is needed: the SDK classes are configured as services.

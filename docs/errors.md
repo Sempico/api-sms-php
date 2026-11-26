@@ -1,3 +1,12 @@
+<p align="center">
+  <a href="https://sempico.solutions">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="../art/logo-on-dark.png">
+      <img src="../art/logo-on-light.png" alt="Sempico Solutions" width="160" height="45">
+    </picture>
+  </a>
+</p>
+
 # Errors
 
 Every exception of the SDK implements `Sempico\Api\Exception\SempicoException`.
