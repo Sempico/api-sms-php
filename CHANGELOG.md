@@ -12,7 +12,7 @@
 All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [Semantic Versioning](https://semver.org/).
 
-## [2.0.0] - Unreleased
+## [2.0.0] - 2026-11-26
 
 ### Added
 - `SempicoClient` with `sms()->send()`, `sms()->sendText()` and `sms()->checkReplacement()`.
@@ -55,5 +55,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 - Examples in README (`type`, `senderID`).
 
-[2.0.0]: https://github.com/Sempico/api-sms-php/compare/1.0.5...2.x
+[2.0.0]: https://github.com/Sempico/api-sms-php/compare/1.0.5...2.0.0
 [1.0.5]: https://github.com/Sempico/api-sms-php/compare/1.0.4...1.0.5
