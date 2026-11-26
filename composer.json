@@ -1,14 +1,22 @@
 {
     "name": "sempico/api-sms-php",
-    "description": "Api library to interact with Sempico Solutions Api",
+    "description": "Official PHP SDK for the Sempico Solutions SMS API: send SMS, HLR and MNP requests and handle delivery reports. Laravel and Yii2 integrations included.",
     "type": "library",
     "license": "MIT",
-    "minimum-stability": "stable",
-    "require": {
-        "php": ">=8.0",
-        "ext-curl": "*",
-        "ext-json": "*"
-    },
+    "keywords": [
+        "sempico",
+        "sms",
+        "sms-api",
+        "sms-gateway",
+        "hlr",
+        "mnp",
+        "dlr",
+        "delivery-report",
+        "laravel",
+        "yii2",
+        "notification-channel"
+    ],
+    "homepage": "https://sempico.solutions",
     "authors": [
         {
             "name": "Sempico Solutions",
@@ -16,9 +24,69 @@
             "homepage": "https://sempico.solutions"
         }
     ],
+    "support": {
+        "email": "support@sempico.solutions",
+        "docs": "https://api.sempico.solutions/desc/",
+        "issues": "https://github.com/Sempico/api-sms-php/issues",
+        "source": "https://github.com/Sempico/api-sms-php"
+    },
+    "require": {
+        "php": ">=8.2",
+        "ext-json": "*",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.0",
+        "psr/http-message": "^1.1 || ^2.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "guzzlehttp/guzzle": "^7.9 || ^8.0",
+        "orchestra/testbench": "^9.0 || ^10.0 || ^11.0",
+        "phpstan/phpstan": "^2.0",
+        "phpunit/phpunit": "^11.0 || ^12.0"
+    },
+    "suggest": {
+        "ext-curl": "Needed by the default transport. Without it, pass a Psr18Transport.",
+        "guzzlehttp/guzzle": "PSR-18 HTTP client for Psr18Transport.",
+        "laravel/framework": "Service provider, facade, notification channel and DLR route are included.",
+        "yiisoft/yii2": "Application component and DLR action are included."
+    },
     "autoload": {
         "psr-4": {
             "Sempico\\Api\\": "src/"
         }
-    }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Sempico\\Api\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Sempico\\Api\\Laravel\\SempicoServiceProvider"
+            ],
+            "aliases": {
+                "Sempico": "Sempico\\Api\\Laravel\\Facades\\Sempico"
+            }
+        },
+        "branch-alias": {
+            "dev-2.x": "2.x-dev"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs:fix": "php-cs-fixer fix",
+        "check": [
+            "@cs",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
 }

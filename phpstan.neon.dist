@@ -1,0 +1,9 @@
+parameters:
+    level: max
+    paths:
+        - src
+        - tests/Unit
+        - tests/FakeTransport.php
+    excludePaths:
+        # Yii2 is not a dev dependency (it needs asset repositories); it is checked in CI in a separate job.
+        - src/Yii2

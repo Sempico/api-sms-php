@@ -1,12 +1,17 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Sempico\Api;
 
+/**
+ * @deprecated since 2.0, will be removed in 3.0. Use \Sempico\Api\SempicoClient, see UPGRADE.md.
+ */
 class ApiClient
 {
     /**
      * API base URL
-     * @var string
+     * @var non-empty-string
      */
     private string $domain = 'https://api.sempico.solutions/';
 
@@ -14,8 +19,8 @@ class ApiClient
      * Make a GET request to the API
      * @param string $url Route with query string, relative to the base URL
      * @param string|bool $customMethod Deprecated, kept for backward compatibility
-     * @param array $data Deprecated, kept for backward compatibility
-     * @return array{result: string|false, http_code: int, request_error: string}
+     * @param array<array-key, mixed> $data Deprecated, kept for backward compatibility
+     * @return array{result: string|bool, http_code: int, request_error: string}
      */
     public function curlRequest(string $url, string|bool $customMethod, array $data): mixed
     {
@@ -28,10 +33,10 @@ class ApiClient
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
         curl_setopt($ch, CURLOPT_TIMEOUT, 30);
-        curl_setopt($ch, CURLOPT_USERAGENT, 'sempico-php/1.0.5 (PHP ' . PHP_VERSION . ')');
+        curl_setopt($ch, CURLOPT_USERAGENT, 'sempico-php/' . Version::SDK . ' (PHP ' . PHP_VERSION . ')');
 
-        if ($customMethod) {
-            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+        if (is_string($customMethod) && $customMethod !== '') {
+            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data, JSON_THROW_ON_ERROR));
             curl_setopt($ch, CURLOPT_CUSTOMREQUEST, $customMethod);
         }
 

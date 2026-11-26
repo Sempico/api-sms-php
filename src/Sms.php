@@ -1,13 +1,18 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Sempico\Api;
 
+/**
+ * @deprecated since 2.0, will be removed in 3.0. Use \Sempico\Api\SempicoClient, see UPGRADE.md.
+ */
 class Sms
 {
     /**
      * Send SMS, HLR or MNP request
-     * @param array $config Parameters of the /send method
-     * @return array
+     * @param array<string, mixed> $config Parameters of the /send method
+     * @return array{result: string|bool, http_code: int, request_error: string}
      */
     public static function send(array $config)
     {
@@ -20,8 +25,8 @@ class Sms
 
     /**
      * Check replacement rules of SMS data (/replacement)
-     * @param array $config Parameters of the /replacement method
-     * @return array
+     * @param array<string, mixed> $config Parameters of the /replacement method
+     * @return array{result: string|bool, http_code: int, request_error: string}
      */
     public static function replacement(array $config)
     {
@@ -34,8 +39,8 @@ class Sms
 
     /**
      * @deprecated Use Sms::replacement()
-     * @param array $config
-     * @return array
+     * @param array<string, mixed> $config
+     * @return array{result: string|bool, http_code: int, request_error: string}
      */
     public static function refactore(array $config)
     {

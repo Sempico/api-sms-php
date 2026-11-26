@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 1.x, 2.x]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Code style and PHPStan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      - uses: ramsey/composer-install@v3
+      - run: composer validate --strict
+      - run: vendor/bin/php-cs-fixer fix --dry-run --diff
+      - run: vendor/bin/phpstan analyse --no-progress
+
+  tests:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl
+          coverage: none
+      - uses: ramsey/composer-install@v3
+      - run: vendor/bin/phpunit
+
+  yii2:
+    name: Yii2 integration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: sdk
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      - name: Install Yii2 with the SDK
+        run: |
+          mkdir app && cd app
+          cat > composer.json <<'JSON'
+          {
+            "require": {"yiisoft/yii2": "~2.0.50", "sempico/api-sms-php": "*@dev", "phpstan/phpstan": "^2.0"},
+            "repositories": [
+              {"type": "path", "url": "../sdk"},
+              {"type": "composer", "url": "https://asset-packagist.org"}
+            ],
+            "config": {"allow-plugins": {"yiisoft/yii2-composer": true}}
+          }
+          JSON
+          composer install --no-interaction --no-progress
+      - name: PHPStan on the Yii2 integration
+        working-directory: app
+        run: |
+          printf 'parameters:\n  level: max\n  paths:\n    - vendor/sempico/api-sms-php/src/Yii2\n  scanFiles:\n    - vendor/yiisoft/yii2/Yii.php\n' > phpstan.neon
+          vendor/bin/phpstan analyse --no-progress
