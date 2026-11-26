@@ -1,43 +1,55 @@
-# Client Sempico SMS Api Library
+# Sempico SMS API — PHP client
+
+PHP client for the [Sempico Solutions](https://sempico.solutions) SMS HTTP API: send SMS, HLR and MNP requests and receive delivery reports (DLR).
+
+API reference: https://api.sempico.solutions/desc/
+
+> **1.x is in maintenance mode.** Version 2.x has typed requests and responses, exceptions, a DLR webhook handler and Laravel / Yii2 integrations.
 
 ## Requirements
 
-- PHP with Curl Extension Support
-- Sempico Account
+- PHP 8.0+ with the `curl` and `json` extensions
+- A Sempico account and an API token from the Web app
 
-## How to use
-### Install with Composer
-Recommended install via [composer](http://getcomposer.org)
+## Installation
+
 ```bash
-composer require sempico/api-sms-php
+composer require sempico/api-sms-php:^1.0
 ```
 
-#### Usage
+## Usage
+
 ```php
 use Sempico\Api\Sms;
 
-// Send sms
+// Send SMS
 $result = Sms::send([
-  'token'     => 'gbBX8dB7kDvBeo0H-VN2CX0bAXXbyJ',   // Token created in Web app, is required
-  'phone'     => 12345678910,                        // Phone number in international format, is required
-  'senderID'  => 41,                                 // ID of sender from which SMS will be send, is required
-  'text'      => 'Hello world',                      // Content SMS for sending, is required
-  'type'      => 'sms!',                             // Type of SMS or HLR or MNP
-  'lifetime'  => 86400,                              // How many seconds will this SMS live
-  'beginDate' => '2022-10-01',                       // Date when SMS should be send
-  'beginTime' => '15:15:15',                         // Time when SMS should be send in selected beginDate
-  'delivery'  => 'TRUE',                              // Allow / disallow get DLR back
-  'callback_url' => 'https://yourdomain.com/get-dlr'  // URL for sending DLR reports once it will received by the server
-]); 
+    'token'        => 'YOUR_TOKEN',                // required, token created in the Web app
+    'phone'        => '12345678910',               // required, number in international format
+    'senderID'     => 'SMS',                       // required, sender name
+    'text'         => 'Hello world',               // required, content of the SMS
+    'type'         => 'sms',                       // sms (default), flashsms, wappush, vcard, hlr, mnp
+    'lifetime'     => 86400,                       // how long to try to deliver, seconds
+    'beginDate'    => '2026-10-01',                // YYYY-MM-DD, today by default
+    'beginTime'    => '15:15:15',                  // HH:MM:SS, now by default
+    'delivery'     => 'TRUE',                      // send DLR back
+    'callback_url' => 'https://example.com/dlr',   // where to send DLR
+]);
 
-// Refactore SMS credentials
-$result = Sms::refactore([
-  'token'     => 'gbBX8dB7kDvBeo0H-VN2CX0bAXXbyJ',   // Token created in Web app, is required
-  'phone'     => 12345678910,                        // Phone number in international format, is required
-  'senderID'  => 41,                                 // ID of sender from which SMS will be send, is required
-  'text'      => 'Hello world',                      // Content SMS for sending, is required
-]); 
+// $result = ['result' => '{"12345678910":1855153903}', 'http_code' => 200, 'request_error' => '']
+$data = json_decode($result['result'], true);
+
+// Check replacement rules of SMS data
+$result = Sms::replacement([
+    'token'    => 'YOUR_TOKEN',
+    'phone'    => '12345678910',
+    'senderID' => 'SMS',
+    'text'     => 'Hello world',
+]);
 ```
 
-### License
-MIT License
+`Sms::refactore()` still works and is an alias of `Sms::replacement()`. It is deprecated.
+
+## License
+
+MIT, © Sempico Solutions
